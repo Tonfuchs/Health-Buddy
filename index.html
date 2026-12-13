@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2328">
+  <meta name="color-scheme" content="dark">
+  <title>Health Buddy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Kopfzeile: Profil-Umschalter (große runde Bilder + Name) -->
+  <header id="top">
+    <div id="profiles" role="tablist" aria-label="Profil wählen"></div>
+    <!-- Nur auf dem Desktop sichtbar (siehe CSS) -->
+    <div id="desktop-actions">
+      <button class="btn" data-act="pickImport">📥 Handy-Backup importieren</button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <nav id="nav" aria-label="Bereiche"></nav>
+    <main id="view"></main>
+    <!-- Desktop: Tagesübersicht dauerhaft rechts -->
+    <aside id="dash" aria-label="Tagesübersicht"></aside>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Versteckte Datei-Dialoge -->
+  <input type="file" id="file-import" accept="application/json,.json" hidden>
+  <input type="file" id="file-photo" accept="image/*" hidden>
+
+  <script src="vendor/dexie.min.js"></script>
+  <script src="vendor/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
